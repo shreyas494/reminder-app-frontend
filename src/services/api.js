@@ -4,6 +4,10 @@ const API = axios.create({
   baseURL: "https://reminder-app-backend-aaac.onrender.com/api",
 });
 
+// Wake the backend as soon as the app loads (Render free tier may be asleep).
+export const warmUpBackend = () =>
+  fetch(`${API.defaults.baseURL}/ping`, { cache: "no-store" }).catch(() => {});
+
 API.interceptors.request.use((req) => {
   const token = localStorage.getItem("token");
   if (token) {
